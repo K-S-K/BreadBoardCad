@@ -24,10 +24,10 @@ namespace BBCAD.Tests
         public void CommandFromTextCommandTest(CommandType type, string txtInput, string txtExpected)
         {
             ICommand? cmnd = commandFactory.ParseStatement(txtInput);
-            Assert.IsNotNull(cmnd, $"{type.GetType().Name}.{type}");
+            Assert.That(cmnd, Is.Not.Null, $"{type.GetType().Name}.{type}");
 
             string? txtActual = cmnd?.ToString();
-            Assert.AreEqual(txtExpected, txtActual, "TXT parsing result is different from the expected one");
+            Assert.That(txtActual, Is.EqualTo(txtExpected), "TXT parsing result is different from the expected one");
         }
 
         [TestCase(@"<Command type=""CreateBoard"" Name=""board name"" X=""8"" Y=""12"" />")]
@@ -37,7 +37,7 @@ namespace BBCAD.Tests
             ICommand? cmnd = commandFactory.DeserializeStatement(xe);
 
             string txtActual = cmnd.XML.ToString();
-            Assert.AreEqual(txtExpectd, txtActual, "XML deserialization result is different from the expected one");
+            Assert.That(txtActual, Is.EqualTo(txtExpectd), "XML deserialization result is different from the expected one");
         }
 
 
@@ -45,22 +45,22 @@ namespace BBCAD.Tests
         public void CommandTransferObjectTest(CommandType type, string txtInput)
         {
             ICommand? cmnd = commandFactory.ParseStatement(txtInput);
-            Assert.IsNotNull(cmnd, $"{type.GetType().Name}.{type}");
+            Assert.That(cmnd, Is.Not.Null, $"{type.GetType().Name}.{type}");
 
             XElement xeCmd = cmnd.XML;
             CommandTransferObject? o1 = CommandTransferObject.FromXml(xeCmd);
-            Assert.IsNotNull(o1);
+            Assert.That(o1, Is.Not.Null);
 
             XElement? xeO1 = o1?.ToXml();
             CommandTransferObject? o2 = CommandTransferObject.FromXml(xeO1);
-            Assert.IsNotNull(o1);
+            Assert.That(o1, Is.Not.Null);
             XElement? xeO2 = o2?.ToXml();
 
             ICommand? cmnd2 = commandFactory.DeserializeStatement(xeO2);
-            Assert.IsNotNull(cmnd2);
+            Assert.That(cmnd2, Is.Not.Null);
 
             string? txtActual = cmnd2?.ToString();
-            Assert.AreEqual(txtInput, txtActual);
+            Assert.That(txtActual, Is.EqualTo(txtInput));
         }
     }
 }
