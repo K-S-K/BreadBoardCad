@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="appspec.yml" />
+  </Folder>
+  <Project Path="BBCAD.API/BBCAD.API.csproj" />
+  <Project Path="BBCAD.Cmnd/BBCAD.Cmnd.csproj" />
+  <Project Path="BBCAD.Core/BBCAD.Core.csproj" />
+  <Project Path="BBCAD.Data/BBCAD.Data.csproj" />
+  <Project Path="BBCAD.Itself/BBCAD.Itself.csproj" />
+  <Project Path="BBCAD.Site/BBCAD.Site.csproj" />
+  <Project Path="BBCAD.Tests/BBCAD.Tests.csproj" />
+</Solution>
