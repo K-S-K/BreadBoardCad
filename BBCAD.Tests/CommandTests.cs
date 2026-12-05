@@ -27,7 +27,7 @@ namespace BBCAD.Tests
             };
 
             string txtActual = cmnd.XML.ToString();
-            Assert.AreEqual(txtExpectd, txtActual, "XML deserialization result is different from the expected one");
+            Assert.That(txtActual, Is.EqualTo(txtExpectd), "XML deserialization result is different from the expected one");
         }
     }
 }

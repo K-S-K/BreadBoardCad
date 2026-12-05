@@ -1,7 +1,7 @@
 using System.Text;
 using System.Reflection;
 
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 
 using BBCAD.Core;
 using BBCAD.Cmnd;
