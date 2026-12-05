@@ -51,11 +51,11 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
-      # restore packages and build
+      # restore packages and publish the API
       - name: Install dependencies
         run: dotnet restore
-      - name: Build
-        run: dotnet build BreadBoardCad.slnx --configuration Release --no-restore -o ./bin/app
+      - name: Publish
+        run: dotnet publish BBCAD.API/BBCAD.API.csproj --configuration Release --no-restore -o ./bin/app
       # copying appspec file
       - name: Copying appspec.yml
         run: cp appspec.yml ./bin/app
